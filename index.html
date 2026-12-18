@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>湖畔小学校 冬休み公募ガイド</title>
+  <style>
+    :root {
+      --bg-color: #f0f4f8;
+      --sidebar-bg: rgba(255, 255, 255, 0.85);
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-sub: #64748b;
+      --accent: #0284c7;
+      --accent-soft: #e0f2fe;
+      --btn-dark: #1e293b;
+      --border: #cbd5e1;
+      --star-active: #f59e0b;
+      --heart-active: #ef4444;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Hiragino Kaku Gothic ProN", "Meiryo", sans-serif;
+      background-color: var(--bg-color);
+      color: var(--text-main);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      padding-bottom: 70px; /* 下部バー余白 */
+    }
+
+    /* ヘッダー */
+    header {
+      background: #ffffff;
+      padding: 16px 28px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .season-badge {
+      background: var(--accent);
+      color: #fff;
+      font-weight: bold;
+      font-size: 20px;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    h1 { font-size: 22px; font-weight: 700; }
+
+    .countdown-box { text-align: right; }
+    .countdown-label { font-size: 12px; color: var(--text-sub); }
+    .countdown-days { font-size: 24px; font-weight: 800; color: var(--accent); }
+    .countdown-target { font-size: 11px; color: var(--text-sub); }
+
+    /* メインレイアウト */
+    .container {
+      display: flex;
+      flex: 1;
+      max-width: 1280px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 24px;
+      gap: 24px;
+    }
+
+    /* 左サイドバー */
+    aside { width: 240px; flex-shrink: 0; }
+    .sidebar-panel {
+      background: var(--sidebar-bg);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      position: sticky;
+      top: 96px;
+    }
+    .sidebar-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 12px;
+    }
+    .cat-btn {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 14px;
+      font-weight: 600;
+      color: var(--text-main);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 6px;
+      transition: background 0.2s;
+    }
+    .cat-btn:hover { background: var(--accent-soft); }
+    .cat-btn.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* カード一覧エリア */
+    main { flex: 1; }
+    .editor-toolbar {
+      display: none;
+      background: #fff7ed;
+      border: 1px solid #fdba74;
+      border-radius: 12px;
+      padding: 12px 16px;
+      margin-bottom: 18px;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+    body.editor-on .editor-toolbar { display: flex; }
+
+    .btn-add {
+      background: #0284c7;
+      color: #fff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-export {
+      background: #059669;
+      color: #fff;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-reset {
+      background: #64748b;
+      color: #fff;
+      border: none;
+      padding: 9px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      cursor: pointer;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+      gap: 20px;
+    }
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+      transition: transform 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+    .badges {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .badge-cat {
+      background: var(--accent-soft);
+      color: var(--accent);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .badge-time {
+      background: #f1f5f9;
+      color: var(--text-sub);
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+    .fav-btn {
+      background: none;
+      border: none;
+      font-size: 22px;
+      cursor: pointer;
+      color: #cbd5e1;
+      transition: transform 0.15s;
+    }
+    .fav-btn.active { color: var(--heart-active); }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 8px;
+      line-height: 1.4;
+    }
+    .card-desc {
+      font-size: 13.5px;
+      color: var(--text-sub);
+      margin-bottom: 16px;
+      line-height: 1.55;
+      white-space: pre-wrap;
+    }
+
+    .card-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 13px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      margin-bottom: 14px;
+    }
+    .stars { color: var(--star-active); letter-spacing: 2px; font-size: 15px; }
+    .deadline { color: var(--text-sub); font-weight: 600; }
+
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .btn-link {
+      flex: 1;
+      background: var(--btn-dark);
+      color: #ffffff;
+      text-decoration: none;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+    .btn-link:hover { opacity: 0.85; }
+    .btn-photo {
+      background: #f1f5f9;
+      color: var(--text-main);
+      border: 1px solid var(--border);
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      text-decoration: none;
+    }
+    .btn-no-link {
+      flex: 1;
+      background: #e2e8f0;
+      color: #475569;
+      text-align: center;
+      padding: 10px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    /* 編集ボタン群（編集者モードON時のみ表示） */
+    .card-edit-actions {
+      display: none;
+      gap: 8px;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid #fed7aa;
+    }
+    body.editor-on .card-edit-actions { display: flex; }
+    .btn-edit {
+      flex: 1;
+      background: #fef3c7;
+      border: 1px solid #fcd34d;
+      color: #92400e;
+      padding: 6px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-del {
+      background: #fee2e2;
+      border: 1px solid #fca5a5;
+      color: #b91c1c;
+      padding: 6px 12px;
+      border-radius: 8px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* 右下固定：編集者モード切り替え */
+    .editor-toggle-bar {
+      position: fixed;
+      bottom: 16px;
+      right: 20px;
+      background: #ffffff;
+      border: 1px solid var(--border);
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      padding: 10px 16px;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      z-index: 50;
+    }
+    .editor-toggle-bar input { width: 16px; height: 16px; cursor: pointer; }
+
+    /* モーダル（追加・編集画面） */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.55);
+      z-index: 100;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal {
+      background: #fff;
+      border-radius: 16px;
+      max-width: 520px;
+      width: 100%;
+      padding: 24px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal h2 { font-size: 18px; margin-bottom: 16px; }
+    .form-group { margin-bottom: 12px; }
+    .form-group label {
+      display: block;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--text-sub);
+      margin-bottom: 4px;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      font-family: inherit;
+    }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-top: 18px;
+    }
+    .btn-cancel {
+      background: #e2e8f0;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-save {
+      background: var(--accent);
+      color: #fff;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 8px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    @media (max-width: 768px) {
+      .container { flex-direction: column; padding: 14px; }
+      aside { width: 100%; }
+      .sidebar-panel { position: static; display: flex; flex-wrap: wrap; gap: 6px; padding: 12px; }
+      .sidebar-title { width: 100%; margin-bottom: 4px; }
+      .cat-btn { width: auto; padding: 8px 12px; font-size: 13px; margin-bottom: 0; }
+      .cards-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-left">
+    <div class="season-badge">冬</div>
+    <h1>湖畔小学校 冬休み公募ガイド</h1>
+  </div>
+  <div class="countdown-box">
+    <div class="countdown-label">冬休み終了まで</div>
+    <div class="countdown-days" id="countdownText">計算中...</div>
+    <div class="countdown-target" id="targetDateText"></div>
+  </div>
+</header>
+
+<div class="container">
+  <aside>
+    <div class="sidebar-panel">
+      <div class="sidebar-title">■ カテゴリー</div>
+      <button class="cat-btn active" data-cat="すべて表示">すべて表示</button>
+      <button class="cat-btn" data-cat="お気に入り">❤️ お気に入り</button>
+      <button class="cat-btn" data-cat="絵画・デザイン">🎨 絵画・デザイン</button>
+      <button class="cat-btn" data-cat="作文・標語・俳句">✍️ 作文・標語・俳句</button>
+      <button class="cat-btn" data-cat="書道・習字">🖌️ 書道・習字</button>
+      <button class="cat-btn" data-cat="その他">📌 その他</button>
+    </div>
+  </aside>
+
+  <main>
+    <div class="editor-toolbar">
+      <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+        <span style="font-weight:700; color:#c2410c; font-size:14px;">✏️ 編集者モード中</span>
+        <button class="btn-add" onclick="openModal()">＋ 新しい公募を追加</button>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button class="btn-export" onclick="exportJSON()">💾 コード用データをコピー</button>
+        <button class="btn-reset" onclick="resetData()">初期データに戻す</button>
+      </div>
+    </div>
+
+    <div class="cards-grid" id="cardsGrid"></div>
+  </main>
+</div>
+
+<!-- 右下：編集者モードチェックボックス -->
+<label class="editor-toggle-bar">
+  <input type="checkbox" id="editorToggle">
+  <span>編集者モード</span>
+</label>
+
+<!-- 追加・編集モーダル -->
+<div class="modal-overlay" id="editModal">
+  <div class="modal">
+    <h2 id="modalTitle">公募を追加</h2>
+    <input type="hidden" id="editId">
+    <div class="form-group">
+      <label>カテゴリー</label>
+      <select id="fCategory">
+        <option value="絵画・デザイン">絵画・デザイン</option>
+        <option value="作文・標語・俳句">作文・標語・俳句</option>
+        <option value="書道・習字">書道・習字</option>
+        <option value="その他">その他</option>
+      </select>
+    </div>
+    <div class="form-group">
+      <label>タイトル</label>
+      <input type="text" id="fTitle" placeholder="例：〇〇絵画コンクール">
+    </div>
+    <div class="form-group">
+      <label>説明・条件（用紙サイズ・参加賞など）</label>
+      <textarea id="fDesc" rows="3" placeholder="例：四つ切画用紙・参加賞あり"></textarea>
+    </div>
+    <div style="display:flex; gap:10px;">
+      <div class="form-group" style="flex:1;">
+        <label>目安時間</label>
+        <input type="text" id="fTime" placeholder="例：1時間〜">
+      </div>
+      <div class="form-group" style="flex:1;">
+        <label>難易度（1〜3）</label>
+        <select id="fDiff">
+          <option value="1">★☆☆（1）</option>
+          <option value="2">★★☆（2）</option>
+          <option value="3">★★★（3）</option>
+        </select>
+      </div>
+    </div>
+    <div class="form-group">
+      <label>締切日（例：2027/01/20）</label>
+      <input type="text" id="fDeadline" placeholder="2027/01/20">
+    </div>
+    <div class="form-group">
+      <label>公式サイト・応募フォームURL（なければ空欄）</label>
+      <input type="url" id="fUrl" placeholder="https://...">
+    </div>
+    <div class="form-group">
+      <label>写真・チラシ画像URL（なければ空欄）</label>
+      <input type="url" id="fPhoto" placeholder="https://...">
+    </div>
+    <div class="modal-footer">
+      <button class="btn-cancel" onclick="closeModal()">キャンセル</button>
+      <button class="btn-save" onclick="saveContest()">保存する</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ===== 1. 冬休みの目標日（始業日前日に合わせて変更してください） =====
+  const TARGET_DATE = '2027-01-19';
+
+  // ===== 2. 初期データ（11件すべて登録済み） =====
+  const INITIAL_CONTESTS = [
+    {
+      id: 'c1',
+      category: '作文・標語・俳句',
+      time: '30分〜',
+      title: 'SDGs川柳コンクール2026',
+      desc: '森永製菓主催。詳細は公式サイトで確認してください。',
+      difficulty: 1,
+      deadline: '公式サイトで確認',
+      url: 'https://www.morinaga.co.jp/sustainability/senryu-cp26/',
+      photoUrl: ''
+    },
+    {
+      id: 'c2',
+      category: '絵画・デザイン',
+      time: '2時間〜',
+      title: 'ミライ社会へのユメ絵画展',
+      desc: '名城大学主催。詳細は公式サイトで確認してください。',
+      difficulty: 2,
+      deadline: '公式サイトで確認',
+      url: 'https://www.meijo-u.ac.jp/nobel/yumekaiga/',
+      photoUrl: ''
+    },
+    {
+      id: 'c3',
+      category: '作文・標語・俳句',
+      time: '1.5時間〜',
+      title: 'お菓子の力作文コンテスト',
+      desc: '詳細は公式サイトで確認してください。',
+      difficulty: 2,
+      deadline: '公式サイトで確認',
+      url: 'https://www.okashi-navi.com/sakubun2026/',
+      photoUrl: ''
+    },
+    {
+      id: 'c4',
+      category: '絵画・デザイン',
+      time: '2時間〜',
+      title: '第18回 GSユアサ 小学生 ECO絵画コンクール',
+      desc: '詳細は公式サイトで確認してください。',
+      difficulty: 2,
+      deadline: '公式サイトで確認',
+      url: 'https://gyb.gs-yuasa.com/csr/concours/2026-2/',
+      photoUrl: ''
+    },
+    {
+      id: 'c5',
+      category: '絵画・デザイン',
+      time: '2時間〜',
+      title: 'ブリヂストンこどもエコ絵画コンクール',
+      desc: '詳細は公式サイトで確認してください。',
+      difficulty: 2,
+      deadline: '公式サイトで確認',
+      url: 'https://www.bridgestone.co.jp/sc/soc_japan/ecokaiga/',
+      photoUrl: ''
+    },
+    {
+      id: 'c6',
+      category: '作文・標語・俳句',
+      time: '30分〜',
+      title: 'いじめ防止標語コンテスト',
+      desc: '詳細は公式サイトで確認してください。',
+      difficulty: 1,
+      deadline: '公式サイトで確認',
+      url: 'https://ijime-boushi.com/#top',
+      photoUrl: ''
+    },
+    {
+      id: 'c7',
+      category: '作文・標語・俳句',
+      time: '1.5時間〜',
+      title: 'まんがひみつ文庫読書感想文コンクール',
+      desc: '学研主催。詳細は公式サイトで確認してください。',
+      difficulty: 2,
+      deadline: '公式サイトで確認',
+      url: 'https://kids.gakken.co.jp/teacher/information/himitu-bunko20260701/',
+      photoUrl: ''
+    },
+    {
+      id: 'c8',
+      category: '作文・標語・俳句',
+      time: '30分〜',
+      title: '第8回 どさんこ北海道自慢サラ川',
+      desc: '北海道×第一生命共催。こどもの部（小中高校生）。大賞は海産物セット、入賞は道産お菓子プレゼント！',
+      difficulty: 1,
+      deadline: '2027/01/20',
+      url: 'https://www.dai-ichi-life.co.jp/',
+      photoUrl: ''
+    },
+    {
+      id: 'c9',
+      category: '絵画・デザイン',
+      time: '1時間〜',
+      title: '令和9年度 北海道子ども相談支援センター イメージキャラクター募集',
+      desc: 'A4サイズ・応募用紙に描いて学校に提出。AI生成不可。採用作品はカードやポスターに掲載！',
+      difficulty: 2,
+      deadline: '2027/01/18（学校提出）',
+      url: '',
+      photoUrl: ''
+    },
+    {
+      id: 'c10',
+      category: '絵画・デザイン',
+      time: '2時間〜',
+      title: '交通安全ポスターデザイン募集',
+      desc: 'こども部門（中学生以下）。四ツ切り用紙（縦・横自由）。スローガン「てをあげて さゆうかくにん さあわたろう」を原文のまま入れること。',
+      difficulty: 3,
+      deadline: '2027/01/31（消印有効）',
+      url: '',
+      photoUrl: ''
+    },
+    {
+      id: 'c11',
+      category: '作文・標語・俳句',
+      time: '30分〜',
+      title: '万引き防止川柳コンクール',
+      desc: 'テーマ「万引きをしない、させない、許さない」。18歳未満の部あり（最優秀賞：商品券1万円）。1人1句。はがきまたはWeb応募。AI不可。',
+      difficulty: 1,
+      deadline: '2027/01/17（消印有効）',
+      url: 'https://www.harp.lg.jp/NHWhjms2',
+      photoUrl: ''
+    }
+  ];
+
+  // データ読み込み（ブラウザ保存分があればそちらを優先）
+  const STORAGE_KEY = 'winter_guide_contests_v1';
+  let contests = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || INITIAL_CONTESTS;
+  let favorites = JSON.parse(localStorage.getItem('winter_guide_favs_v1') || '[]');
+  let currentCat = 'すべて表示';
+
+  function saveToStorage() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(contests));
+  }
+
+  // カウントダウン
+  function updateCountdown() {
+    const now = new Date();
+    now.setHours(0, 0, 0, 0);
+    const target = new Date(TARGET_DATE + 'T00:00:00');
+    const diffDays = Math.ceil((target - now) / (1000 * 60 * 60 * 24));
+    document.getElementById('countdownText').textContent = diffDays > 0 ? `残り${diffDays}日` : '残り0日';
+    const [y, m, d] = TARGET_DATE.split('-');
+    document.getElementById('targetDateText').textContent = `(目標: ${m}/${d})`;
+  }
+
+  // お気に入り
+  function toggleFav(id) {
+    if (favorites.includes(id)) favorites = favorites.filter(f => f !== id);
+    else favorites.push(id);
+    localStorage.setItem('winter_guide_favs_v1', JSON.stringify(favorites));
+    renderCards();
+  }
+
+  // カード描画
+  function renderCards() {
+    const grid = document.getElementById('cardsGrid');
+    grid.innerHTML = '';
+
+    const filtered = contests.filter(item => {
+      if (currentCat === 'すべて表示') return true;
+      if (currentCat === 'お気に入り') return favorites.includes(item.id);
+      return item.category === currentCat;
+    });
+
+    if (filtered.length === 0) {
+      grid.innerHTML = '<p style="color:#64748b; padding:20px;">該当する公募はありません。</p>';
+      return;
+    }
+
+    filtered.forEach(item => {
+      const isFav = favorites.includes(item.id);
+      const stars = '★'.repeat(item.difficulty) + '☆'.repeat(3 - item.difficulty);
+      const linkBtn = item.url
+        ? `<a href="${item.url}" target="_blank" rel="noopener" class="btn-link">公式サイト ↗</a>`
+        : `<span class="btn-no-link">応募用紙を学校へ</span>`;
+      const photoBtn = item.photoUrl
+        ? `<a href="${item.photoUrl}" target="_blank" rel="noopener" class="btn-photo">写真 🖼️</a>`
+        : '';
+
+      const card = document.createElement('div');
+      card.className = 'card';
+      card.innerHTML = `
+        <div>
+          <div class="card-top">
+            <div class="badges">
+              <span class="badge-cat">${item.category}</span>
+              <span class="badge-time">⏱ ${item.time || '未設定'}</span>
+            </div>
+            <button class="fav-btn ${isFav ? 'active' : ''}" onclick="toggleFav('${item.id}')" title="お気に入り">
+              ${isFav ? '♥' : '♡'}
+            </button>
+          </div>
+          <div class="card-title">${item.title}</div>
+          <div class="card-desc">${item.desc}</div>
+        </div>
+        <div>
+          <div class="card-meta">
+            <span>難易度 <span class="stars">${stars}</span></span>
+            <span class="deadline">〆切: ${item.deadline || '未定'}</span>
+          </div>
+          <div class="card-actions">
+            ${linkBtn}
+            ${photoBtn}
+          </div>
+          <div class="card-edit-actions">
+            <button class="btn-edit" onclick="openModal('${item.id}')">✏️ 編集</button>
+            <button class="btn-del" onclick="deleteContest('${item.id}')">🗑️ 削除</button>
+          </div>
+        </div>
+      `;
+      grid.appendChild(card);
+    });
+  }
+
+  // カテゴリー切り替え
+  document.querySelectorAll('.cat-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('.cat-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      currentCat = btn.dataset.cat;
+      renderCards();
+    });
+  });
+
+  // 編集者モード切り替え
+  document.getElementById('editorToggle').addEventListener('change', (e) => {
+    document.body.classList.toggle('editor-on', e.target.checked);
+  });
+
+  // モーダル操作
+  function openModal(id = '') {
+    const modal = document.getElementById('editModal');
+    if (id) {
+      const item = contests.find(c => c.id === id);
+      if (!item) return;
+      document.getElementById('modalTitle').textContent = '公募を編集';
+      document.getElementById('editId').value = item.id;
+      document.getElementById('fCategory').value = item.category;
+      document.getElementById('fTitle').value = item.title;
+      document.getElementById('fDesc').value = item.desc;
+      document.getElementById('fTime').value = item.time;
+      document.getElementById('fDiff').value = item.difficulty;
+      document.getElementById('fDeadline').value = item.deadline;
+      document.getElementById('fUrl').value = item.url;
+      document.getElementById('fPhoto').value = item.photoUrl || '';
+    } else {
+      document.getElementById('modalTitle').textContent = '新しい公募を追加';
+      document.getElementById('editId').value = '';
+      document.getElementById('fCategory').value = '絵画・デザイン';
+      document.getElementById('fTitle').value = '';
+      document.getElementById('fDesc').value = '';
+      document.getElementById('fTime').value = '1時間〜';
+      document.getElementById('fDiff').value = '2';
+      document.getElementById('fDeadline').value = '';
+      document.getElementById('fUrl').value = '';
+      document.getElementById('fPhoto').value = '';
+    }
+    modal.classList.add('open');
+  }
+
+  function closeModal() {
+    document.getElementById('editModal').classList.remove('open');
+  }
+
+  function saveContest() {
+    const id = document.getElementById('editId').value;
+    const data = {
+      id: id || 'c' + Date.now(),
+      category: document.getElementById('fCategory').value,
+      title: document.getElementById('fTitle').value.trim(),
+      desc: document.getElementById('fDesc').value.trim(),
+      time: document.getElementById('fTime').value.trim(),
+      difficulty: parseInt(document.getElementById('fDiff').value, 10),
+      deadline: document.getElementById('fDeadline').value.trim(),
+      url: document.getElementById('fUrl').value.trim(),
+      photoUrl: document.getElementById('fPhoto').value.trim()
+    };
+    if (!data.title) { alert('タイトルを入力してください'); return; }
+
+    if (id) {
+      contests = contests.map(c => c.id === id ? data : c);
+    } else {
+      contests.unshift(data);
+    }
+    saveToStorage();
+    renderCards();
+    closeModal();
+  }
+
+  function deleteContest(id) {
+    if (!confirm('この公募を削除しますか？')) return;
+    contests = contests.filter(c => c.id !== id);
+    saveToStorage();
+    renderCards();
+  }
+
+  function exportJSON() {
+    const text = 'const INITIAL_CONTESTS = ' + JSON.stringify(contests, null, 2) + ';';
+    navigator.clipboard.writeText(text).then(() => {
+      alert('最新のデータをコピーしました！\nGitHubのHTMLファイル内の「const INITIAL_CONTESTS = [...]」の部分に上書きすると、児童や保護者の画面にも反映されます。');
+    }).catch(() => {
+      prompt('以下をコピーして使ってください：', text);
+    });
+  }
+
+  function resetData() {
+    if (!confirm('編集内容をリセットして初期データに戻しますか？')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    contests = JSON.parse(JSON.stringify(INITIAL_CONTESTS));
+    renderCards();
+  }
+
+  updateCountdown();
+  renderCards();
+</script>
+</body>
+</html>
