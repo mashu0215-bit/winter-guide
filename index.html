@@ -27,7 +27,10 @@
       min-height: 100vh;
       display: flex;
       flex-direction: column;
-      padding-bottom: 70px; /* 下部バー余白 */
+      padding-bottom: 40px;
+    }
+    body.is-admin {
+      padding-bottom: 80px;
     }
 
     /* ヘッダー */
@@ -313,8 +316,9 @@
       cursor: pointer;
     }
 
-    /* 右下固定：編集者モード切り替え */
+    /* 右下固定：編集者モード切り替え（?admin=1 のときだけ表示） */
     .editor-toggle-bar {
+      display: none;
       position: fixed;
       bottom: 16px;
       right: 20px;
@@ -323,13 +327,15 @@
       box-shadow: 0 4px 12px rgba(0,0,0,0.12);
       padding: 10px 16px;
       border-radius: 999px;
-      display: flex;
       align-items: center;
       gap: 8px;
       font-size: 14px;
       font-weight: 700;
       cursor: pointer;
       z-index: 50;
+    }
+    body.is-admin .editor-toggle-bar {
+      display: flex;
     }
     .editor-toggle-bar input { width: 16px; height: 16px; cursor: pointer; }
 
@@ -448,7 +454,7 @@
   </main>
 </div>
 
-<!-- 右下：編集者モードチェックボックス -->
+<!-- 右下：編集者モードチェックボックス（?admin=1 のときだけ表示） -->
 <label class="editor-toggle-bar">
   <input type="checkbox" id="editorToggle">
   <span>編集者モード</span>
@@ -510,7 +516,7 @@
 </div>
 
 <script>
-  // ===== 1. 冬休みの目標日（始業日前日に合わせて変更してください） =====
+  // ===== 1. 冬休みの目標日（1月12日に設定済み） =====
   const TARGET_DATE = '2027-01-12';
 
   // ===== 2. 初期データ（11件すべて登録済み） =====
@@ -638,9 +644,18 @@
     }
   ];
 
-  // データ読み込み（ブラウザ保存分があればそちらを優先）
+  // URLに ?admin=1 が付いているときだけ編集者モードを有効化
+  const params = new URLSearchParams(window.location.search);
+  const isAdmin = params.get('admin') === '1';
+  if (isAdmin) {
+    document.body.classList.add('is-admin');
+  }
+
+  // データ読み込み（通常ページは常にGitHubの最新データを表示）
   const STORAGE_KEY = 'winter_guide_contests_v1';
-  let contests = JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || INITIAL_CONTESTS;
+  let contests = isAdmin
+    ? (JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null') || INITIAL_CONTESTS)
+    : INITIAL_CONTESTS;
   let favorites = JSON.parse(localStorage.getItem('winter_guide_favs_v1') || '[]');
   let currentCat = 'すべて表示';
 
